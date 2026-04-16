@@ -1,0 +1,74 @@
+---
+// CapabilitiesGrid.astro
+---
+<section class="relative w-full min-h-screen py-32 px-4 md:px-12 lg:px-24 object-intersect" id="capabilities">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-24 text-center md:text-left">
+      <h2 class="gsap-cap-fade opacity-0 translate-y-10 text-xl font-medium tracking-[0.3em] uppercase text-blue-400 mb-6">Capabilities</h2>
+      <p class="gsap-cap-fade opacity-0 translate-y-10 text-3xl md:text-5xl lg:text-6xl text-white font-light tracking-tight max-w-3xl leading-tight">
+        Defying standard physics through next-generation web architecture.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+      
+      <!-- Card 1 -->
+      <div class="gsap-cap-card opacity-0 translate-y-20 glass-panel p-10 md:p-14 rounded-3xl border border-white/5 bg-white/[0.01] backdrop-blur-2xl hover:bg-white/[0.03] transition-all duration-500 overflow-hidden relative group">
+        <div class="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+        <div class="text-blue-400 mb-8 font-light text-5xl">01</div>
+        <h3 class="text-3xl font-medium text-white mb-4">Web Development</h3>
+        <p class="text-white/50 text-lg font-light leading-relaxed">High-performance full-stack engineering utilizing native frameworks to build platforms that outpace the standard web.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="gsap-cap-card opacity-0 translate-y-20 glass-panel p-10 md:p-14 rounded-3xl border border-white/5 bg-white/[0.01] backdrop-blur-2xl hover:bg-white/[0.03] transition-all duration-500 overflow-hidden relative group">
+        <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+        <div class="text-purple-400 mb-8 font-light text-5xl">02</div>
+        <h3 class="text-3xl font-medium text-white mb-4">3D Design</h3>
+        <p class="text-white/50 text-lg font-light leading-relaxed">Immersive WebGL interactions that bring flat browser windows to life with genuine depth, rendering standard geometry obsolete.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="gsap-cap-card opacity-0 translate-y-20 glass-panel p-10 md:p-14 rounded-3xl border border-white/5 bg-white/[0.01] backdrop-blur-2xl hover:bg-white/[0.03] transition-all duration-500 overflow-hidden relative group">
+        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+        <div class="text-cyan-400 mb-8 font-light text-5xl">03</div>
+        <h3 class="text-3xl font-medium text-white mb-4">UI/UX Strategy</h3>
+        <p class="text-white/50 text-lg font-light leading-relaxed">Designing vast visual plains and spatial structures that guide users seamlessly across your product lifecycle.</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  document.addEventListener('astro:page-load', () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.to('.gsap-cap-fade', {
+      scrollTrigger: {
+        trigger: '#capabilities',
+        start: 'top 75%',
+      },
+      y: 0,
+      opacity: 1,
+      duration: 1.5,
+      stagger: 0.2,
+      ease: 'expo.out'
+    });
+
+    gsap.to('.gsap-cap-card', {
+      scrollTrigger: {
+        trigger: '.grid',
+        start: 'top 80%',
+      },
+      y: 0,
+      opacity: 1,
+      duration: 1.5,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
+  });
+</script>

@@ -1,0 +1,42 @@
+---
+// Philosophy.astro
+---
+<section class="relative w-full min-h-[80vh] flex items-center justify-center py-48 px-4 md:px-12 lg:px-24" id="philosophy">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="gsap-philosophy-word text-4xl md:text-6xl lg:text-7xl font-sans font-medium tracking-tight text-white leading-tight">
+      <span class="inline-block opacity-0 translate-y-4">We</span>
+      <span class="inline-block opacity-0 translate-y-4">don't</span>
+      <span class="inline-block opacity-0 translate-y-4">just</span>
+      <span class="inline-block opacity-0 translate-y-4">build</span>
+      <span class="inline-block opacity-0 translate-y-4 text-white/50">websites;</span>
+      <br class="hidden md:block" />
+      <span class="inline-block opacity-0 translate-y-4 mt-2 md:mt-0">we</span>
+      <span class="inline-block opacity-0 translate-y-4">engineer</span>
+      <span class="inline-block opacity-0 translate-y-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-white">weightless</span>
+      <span class="inline-block opacity-0 translate-y-4 text-white/80">digital</span>
+      <span class="inline-block opacity-0 translate-y-4 text-white/80">ecosystems.</span>
+    </h2>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  document.addEventListener('astro:page-load', () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.to('.gsap-philosophy-word span', {
+      scrollTrigger: {
+        trigger: '#philosophy',
+        start: 'top 60%',
+        end: 'center center',
+        scrub: 1.5
+      },
+      opacity: 1,
+      y: 0,
+      stagger: 0.1,
+      ease: 'power2.out',
+    });
+  });
+</script>

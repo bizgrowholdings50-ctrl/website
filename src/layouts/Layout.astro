@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import InteractiveVoidModel from '../components/InteractiveVoidModel.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { ViewTransitions } from 'astro:transitions';
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Ethereal Tech Agency - Pushing the boundaries of digital experiences." />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<ViewTransitions />
+	</head>
+	<body class="bg-[#020617] text-white overflow-x-hidden selection:bg-blue-500/30">
+		<InteractiveVoidModel />
+		<Navbar />
+		<main class="relative z-10 w-full min-h-[100vh] flex flex-col">
+			<slot />
+		</main>
+		<Footer />
+
+		<!-- Custom Scrollbar -->
+		<div id="custom-scrollbar" class="fixed right-1 top-2 bottom-2 w-1.5 z-[100] pointer-events-none transition-opacity duration-300 opacity-0 flex justify-center">
+			<div id="custom-scrollbar-thumb" class="w-full bg-white/30 backdrop-blur-md rounded-full"></div>
+		</div>
+
+		<script>
+			import Lenis from 'lenis';
+			import gsap from 'gsap';
+			import ScrollTrigger from 'gsap/ScrollTrigger';
+
+			let lenis;
+			let tickerAdded = false;
+			let scrollTimeout;
+
+			document.addEventListener('astro:page-load', () => {
+				gsap.registerPlugin(ScrollTrigger);
+
+				if (lenis) lenis.destroy();
+
+				// Initialize Lenis for weightless scroll
+				lenis = new Lenis({
+					duration: 1.8, // Tweak for weightlessness (higher = floatier)
+					easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+					smoothWheel: true,
+				});
+
+				const scrollbar = document.getElementById('custom-scrollbar');
+				const thumb = document.getElementById('custom-scrollbar-thumb');
+
+				lenis.on('scroll', (e) => {
+					ScrollTrigger.update();
+					
+					if (scrollbar && thumb) {
+						scrollbar.style.opacity = '1';
+						clearTimeout(scrollTimeout);
+						
+						const scrollHeight = document.documentElement.scrollHeight;
+						const clientHeight = document.documentElement.clientHeight;
+						
+						if (scrollHeight > clientHeight) {
+							const progress = e.progress;
+							const trackHeight = scrollbar.clientHeight;
+							const thumbHeight = Math.max((clientHeight / scrollHeight) * trackHeight, 40); 
+							
+							thumb.style.height = `${thumbHeight}px`;
+							thumb.style.transform = `translateY(${progress * (trackHeight - thumbHeight)}px)`;
+						}
+						
+						scrollTimeout = setTimeout(() => {
+							scrollbar.style.opacity = '0';
+						}, 1000);
+					}
+				});
+
+				if (!tickerAdded) {
+					gsap.ticker.add((time) => {
+						if(lenis) lenis.raf(time * 1000);
+					});
+					tickerAdded = true;
+				}
+
+				gsap.ticker.lagSmoothing(0);
+			});
+		</script>
+	</body>
+</html>

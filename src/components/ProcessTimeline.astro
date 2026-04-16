@@ -1,0 +1,117 @@
+---
+// ProcessTimeline.astro
+---
+<section class="relative w-full py-48 px-4 md:px-12 lg:px-24" id="process">
+  <div class="max-w-5xl mx-auto flex flex-col md:flex-row relative">
+    
+    <!-- Timeline Drawing Line Background -->
+    <div class="absolute left-8 md:left-1/2 top-4 bottom-4 w-px bg-white/10 -translate-x-1/2"></div>
+    
+    <!-- Active Drawing Line -->
+    <div class="gsap-draw-line absolute left-8 md:left-1/2 top-4 w-[2px] bg-gradient-to-b from-blue-400 via-cyan-300 to-transparent origin-top -translate-x-1/2 shadow-[0_0_15px_rgba(59,130,246,0.6)]" style="transform: scaleY(0);"></div>
+
+    <div class="w-full relative z-10 flex flex-col gap-32">
+      
+      <!-- Stage 1 -->
+      <div class="flex flex-col md:flex-row w-full items-center gsap-process-step opacity-0 translate-y-10">
+        <div class="w-full md:w-1/2 md:pr-16 text-left md:text-right pl-24 md:pl-0">
+          <span class="text-blue-400 font-medium tracking-[0.2em] text-sm uppercase mb-2 block">Phase I</span>
+          <h3 class="text-4xl font-light text-white mb-4">Discovery</h3>
+          <p class="text-white/50 font-light leading-relaxed">Mapping the physics of your brand. We explore the deep architectural requirements of your project before setting launch coordinates.</p>
+        </div>
+        <div class="w-full md:w-1/2 relative mt-8 md:mt-0">
+          <div class="absolute left-8 md:left-0 top-1/2 -translate-x-1/2 md:translate-x-[-50%] -translate-y-1/2 w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.8)] border-2 border-[#020617] scale-0 gsap-timeline-dot"></div>
+        </div>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="flex flex-col md:flex-row-reverse w-full items-center gsap-process-step opacity-0 translate-y-10">
+        <div class="w-full md:w-1/2 md:pl-16 text-left pl-24 md:pl-0">
+          <span class="text-cyan-400 font-medium tracking-[0.2em] text-sm uppercase mb-2 block">Phase II</span>
+          <h3 class="text-4xl font-light text-white mb-4">Design</h3>
+          <p class="text-white/50 font-light leading-relaxed">Forging the aesthetic core. We create spatial blueprints and glassmorphic schematics that govern the visual interface.</p>
+        </div>
+        <div class="w-full md:w-1/2 relative mt-8 md:mt-0">
+          <div class="absolute left-8 md:right-0 md:left-auto top-1/2 -translate-x-1/2 md:translate-x-[50%] -translate-y-1/2 w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.8)] border-2 border-[#020617] scale-0 gsap-timeline-dot"></div>
+        </div>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="flex flex-col md:flex-row w-full items-center gsap-process-step opacity-0 translate-y-10">
+        <div class="w-full md:w-1/2 md:pr-16 text-left md:text-right pl-24 md:pl-0">
+          <span class="text-purple-400 font-medium tracking-[0.2em] text-sm uppercase mb-2 block">Phase III</span>
+          <h3 class="text-4xl font-light text-white mb-4">Development</h3>
+          <p class="text-white/50 font-light leading-relaxed">Constructing the framework. Deploying GSAP animation structures and WebGL processing natively directly to the browser DOM.</p>
+        </div>
+        <div class="w-full md:w-1/2 relative mt-8 md:mt-0">
+          <div class="absolute left-8 md:left-0 top-1/2 -translate-x-1/2 md:translate-x-[-50%] -translate-y-1/2 w-4 h-4 rounded-full bg-purple-500 shadow-[0_0_20px_rgba(168,85,247,0.8)] border-2 border-[#020617] scale-0 gsap-timeline-dot"></div>
+        </div>
+      </div>
+
+      <!-- Stage 4 -->
+      <div class="flex flex-col md:flex-row-reverse w-full items-center gsap-process-step opacity-0 translate-y-10">
+        <div class="w-full md:w-1/2 md:pl-16 text-left pl-24 md:pl-0">
+          <span class="text-white font-medium tracking-[0.2em] text-sm uppercase mb-2 block">Phase IV</span>
+          <h3 class="text-4xl font-light text-white mb-4">Launch</h3>
+          <p class="text-white/50 font-light leading-relaxed">Achieving escape velocity. We execute final quality testing algorithms before injecting the platform into the public continuum.</p>
+        </div>
+        <div class="w-full md:w-1/2 relative mt-8 md:mt-0">
+          <div class="absolute left-8 md:right-0 md:left-auto top-1/2 -translate-x-1/2 md:translate-x-[50%] -translate-y-1/2 w-4 h-4 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.8)] border-2 border-[#020617] scale-0 gsap-timeline-dot"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  document.addEventListener('astro:page-load', () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Dynamic timeline height tracking
+    const processSection = document.getElementById('process');
+    
+    // Animate the line stretching down
+    gsap.to('.gsap-draw-line', {
+      scrollTrigger: {
+        trigger: processSection,
+        start: 'top center',
+        end: 'bottom center',
+        scrub: 1
+      },
+      scaleY: 1, // Transform scaleY draws the line perfectly
+      ease: "none"
+    });
+
+    // Reveal the steps mapping individually
+    const steps = document.querySelectorAll('.gsap-process-step');
+    const dots = document.querySelectorAll('.gsap-timeline-dot');
+
+    steps.forEach((step, i) => {
+      gsap.to(step, {
+        scrollTrigger: {
+          trigger: step,
+          start: "center 85%",
+        },
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: "power2.out"
+      });
+
+      gsap.to(dots[i], {
+        scrollTrigger: {
+          trigger: step,
+          start: "center 85%",
+        },
+        scale: 1,
+        duration: 0.8,
+        ease: "back.out(2)",
+        delay: 0.2
+      });
+    });
+  });
+</script>

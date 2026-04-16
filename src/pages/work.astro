@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Work | Ethereal Agency">
+	<section class="relative w-full min-h-screen flex items-center justify-center pt-24 px-4 z-10">
+		<!-- Hero Content -->
+		<div class="text-center">
+			<h1 class="page-title opacity-0 translate-y-20 text-5xl md:text-7xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-neon-gold to-white mix-blend-screen">
+				Selected Projects
+			</h1>
+			<p class="page-title opacity-0 translate-y-20 mt-6 text-xl text-white/60 max-w-2xl mx-auto font-light">
+				A showcase of high-end, immersive digital craftsmanship.
+			</p>
+		</div>
+	</section>
+    
+    <!-- Extra scroll space -->
+    <div class="h-[100vh]"></div> 
+
+	<script>
+		import gsap from 'gsap';
+		
+		document.addEventListener("astro:page-load", () => {
+			gsap.fromTo('.page-title', 
+				{ y: 40, opacity: 0 },
+				{
+					y: 0,
+					opacity: 1,
+					duration: 1.2,
+					stagger: 0.2,
+					ease: 'power3.out',
+					delay: 0.1
+				}
+			);
+		});
+	</script>
+</Layout>

@@ -1,0 +1,46 @@
+---
+// InteractiveCTA.astro
+---
+<section class="relative w-full min-h-[90vh] flex flex-col items-center justify-center py-32 px-4 text-center z-10" id="interactive-cta">
+  <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center justify-center">
+    
+    <h2 class="gsap-cta-reveal opacity-0 scale-95 text-5xl md:text-8xl lg:text-[8rem] font-sans font-extrabold tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-b from-white via-white/90 to-white/10 mb-12">
+      READY TO DEFY GRAVITY?
+    </h2>
+    
+    <p class="gsap-cta-reveal opacity-0 translate-y-8 text-xl md:text-2xl text-white/50 font-light max-w-2xl mb-16 tracking-wide">
+      Initiate sequence. Let's engineer digital weightlessness together.
+    </p>
+
+    <!-- Glowing Cyberpunk / High-end Neon Button -->
+    <a href="mailto:hello@ethereal.agency" class="gsap-cta-reveal opacity-0 translate-y-8 group relative inline-flex items-center justify-center px-12 py-5 font-medium tracking-[0.2em] uppercase text-white overflow-hidden rounded-full bg-[#020617] border border-blue-500/50 hover:scale-105 hover:border-blue-400 transition-all duration-300 shadow-[0_0_40px_rgba(59,130,246,0.3)] hover:shadow-[0_0_80px_rgba(59,130,246,0.6)]">
+      <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-600/20 via-cyan-400/20 to-blue-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></span>
+      <span class="relative z-10 flex items-center gap-3">
+        Start Project
+        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  document.addEventListener('astro:page-load', () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.to('.gsap-cta-reveal', {
+      scrollTrigger: {
+        trigger: '#interactive-cta',
+        start: 'top 70%',
+      },
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      duration: 1.5,
+      stagger: 0.2,
+      ease: 'expo.out'
+    });
+  });
+</script>

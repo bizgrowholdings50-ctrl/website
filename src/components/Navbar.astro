@@ -1,0 +1,93 @@
+---
+---
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 mt-6 mx-4 md:mx-12 lg:mx-24 pointer-events-none transition-all duration-300">
+    <div class="glass-panel px-8 py-4 flex items-center justify-between rounded-full bg-void-800/40 border-white/20 pointer-events-auto backdrop-blur-md transition-all duration-300">
+        <!-- Logo -->
+        <a href="/" class="text-white font-bold text-xl tracking-widest uppercase flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-neon-cyan shadow-[0_0_10px_#00FFFF] animate-pulse"></span>
+            Ethereal
+        </a>
+        
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+            <a href="/" class="nav-link relative text-sm font-medium text-white/80 hover:text-white transition-colors py-1">
+                Home
+                <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neon-cyan shadow-[0_0_8px_#00FFFF] opacity-0"></span>
+            </a>
+            <a href="/about" class="nav-link relative text-sm font-medium text-white/80 hover:text-white transition-colors py-1">
+                About
+                <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neon-purple shadow-[0_0_8px_#8A2BE2] opacity-0"></span>
+            </a>
+            <a href="/services" class="nav-link relative text-sm font-medium text-white/80 hover:text-white transition-colors py-1">
+                Services
+                <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neon-gold shadow-[0_0_8px_#FFD700] opacity-0"></span>
+            </a>
+            <a href="/work" class="nav-link relative text-sm font-medium text-white/80 hover:text-white transition-colors py-1">
+                Work
+                <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-white shadow-[0_0_8px_#FFFFFF] opacity-0"></span>
+            </a>
+        </nav>
+        
+        <!-- Call to action -->
+        <a href="#contact" class="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all backdrop-blur-md border border-white/10 hover:border-white/30 hidden sm:block">
+            Let's Talk
+        </a>
+    </div>
+</header>
+
+<script>
+    import gsap from 'gsap';
+    
+    document.addEventListener('astro:page-load', () => {
+        // Nav Link Hover Effects using GSAP
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            const underline = link.querySelector('.nav-underline');
+            if (underline) {
+                link.addEventListener('mouseenter', () => {
+                    gsap.to(underline, { width: '100%', opacity: 1, duration: 0.3, ease: 'power2.out' });
+                });
+                link.addEventListener('mouseleave', () => {
+                    gsap.to(underline, { width: '0%', opacity: 0, duration: 0.3, ease: 'power2.in' });
+                });
+            }
+        });
+
+        // Scroll animations
+        import('gsap/ScrollTrigger').then(({ default: ScrollTrigger }) => {
+            gsap.registerPlugin(ScrollTrigger);
+            
+            const navbarWrapper = document.querySelector('#navbar');
+            const navbarPanel = document.querySelector('#navbar > div');
+            
+            if (navbarPanel && navbarWrapper) {
+                // Shrink padding and increase blur
+                gsap.to(navbarPanel, {
+                    scrollTrigger: {
+                        trigger: 'body',
+                        start: '50px top', // triggered after 50px scroll
+                        end: '100px top',
+                        scrub: true,
+                    },
+                    paddingTop: '0.6rem',
+                    paddingBottom: '0.6rem',
+                    backgroundColor: 'rgba(3, 7, 18, 0.95)', // higher opacity
+                    backdropFilter: 'blur(20px)', // equivalent to backdrop-blur-lg
+                    ease: 'none'
+                });
+                
+                // Bring the wrapper closer to top
+                gsap.to(navbarWrapper, {
+                    scrollTrigger: {
+                        trigger: 'body',
+                        start: '50px top',
+                        end: '100px top',
+                        scrub: true,
+                    },
+                    marginTop: '0.5rem',
+                    ease: 'none'
+                });
+            }
+        });
+    });
+</script>

@@ -1,0 +1,182 @@
+---
+// InteractiveVoidModel.astro
+---
+
+<div class="fixed inset-0 w-full h-full z-0 pointer-events-none overflow-hidden bg-[#000000]" id="interactive-void-wrapper">
+  
+  <div class="absolute inset-0 z-50 bg-[#020617] pointer-events-none gsap-cinema-fade"></div>
+
+  <!-- Real WebGL Canvas for App execution -->
+  <canvas id="canvas3d" class="w-full h-full opacity-80 mix-blend-screen absolute inset-0"></canvas>
+  
+  <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_0%,#000000_120%)] z-10 w-full h-full"></div>
+  
+  <div class="absolute inset-0 pointer-events-none z-20 opacity-[0.05] mix-blend-screen" 
+       style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')">
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { Application } from '@splinetool/runtime';
+
+  document.addEventListener('astro:page-load', () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const canvas = document.getElementById('canvas3d');
+    if (!canvas) return;
+
+    const app = new Application(canvas);
+
+    // Using a guaranteed working high-end void geometry URL. 
+    // If you update this to your own custom sphere, ensure the URL is valid!
+    app.load('https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode').then(() => {
+      
+      const targetObj = app.findObjectByName('MainModel') || app._scene || app.getObjects().find(o => o.type === 'Mesh' || o.type === 'Group');
+      const camera = app._camera; 
+
+      if (!targetObj || !camera) return;
+
+      // Reveal scene
+      gsap.to('.gsap-cinema-fade', {
+          opacity: 0,
+          duration: 2,
+          ease: 'power2.inOut',
+          delay: 0.1
+      });
+
+
+      // Default properties assurance
+      if (!targetObj.rotation) targetObj.rotation = { x: 0, y: 0, z: 0 };
+      if (!targetObj.scale) targetObj.scale = { x: 1, y: 1, z: 1 };
+      if (!targetObj.position) targetObj.position = { x: 0, y: 0, z: 0 };
+
+      // Reset camera to standard stable position
+      const initialCameraZ = camera.position.z || 1000;
+      gsap.set(camera.position, { x: 0, y: 0, z: initialCameraZ });
+      gsap.set(camera.rotation, { x: 0, y: 0, z: 0 });
+
+      // ==========================================
+      // STATE 1: HERO (Initial State)
+      // ==========================================
+      gsap.set(targetObj.scale, { x: 1, y: 1, z: 1 });
+      gsap.set(targetObj.rotation, { x: 0, y: 0, z: 0 });
+      gsap.set(targetObj.position, { x: 0, y: 0, z: 0 });
+
+      // ==========================================
+      // STATE 2: PHILOSOPHY (Drift back subtly)
+      // ==========================================
+      gsap.to(targetObj.scale, {
+        x: 0.8, y: 0.8, z: 0.8,
+        scrollTrigger: { trigger: "#philosophy", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+      gsap.to(targetObj.rotation, {
+        y: Math.PI * 0.5,
+        scrollTrigger: { trigger: "#philosophy", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+
+      // ==========================================
+      // STATE 3: CAPABILITIES (Interactive Rotation per grid card)
+      // ==========================================
+      gsap.to(targetObj.position, {
+        x: 500, // Move to right side
+        scrollTrigger: { trigger: "#capabilities", start: "top bottom", end: "top center", scrub: 1 }
+      });
+      gsap.to(targetObj.scale, {
+        x: 1.5, y: 1.5, z: 1.5,
+        scrollTrigger: { trigger: "#capabilities", start: "top bottom", end: "top center", scrub: 1 }
+      });
+
+      // Interactive rotation simulating 3 sides dynamically scrubbing
+      gsap.to(targetObj.rotation, {
+        y: Math.PI * 2, // Full revolution by the end of capabilities grid
+        x: Math.PI * 0.5,
+        scrollTrigger: { trigger: "#capabilities", start: "top top", end: "bottom top", scrub: 1 }
+      });
+
+      // ==========================================
+      // STATE 4: PROCESS TIMELINE (Left side, slow continuous scrub spin)
+      // ==========================================
+      gsap.to(targetObj.position, {
+        x: -400, // Shift to Left side for timeline
+        scrollTrigger: { trigger: "#process", start: "top bottom", end: "top center", scrub: 1 }
+      });
+      gsap.to(targetObj.rotation, {
+        y: Math.PI * 4, // 2 more rapid full revolutions over the entire massive timeline block
+        scrollTrigger: { trigger: "#process", start: "top bottom", end: "bottom bottom", scrub: 1 }
+      });
+
+      // ==========================================
+      // STATE 5: INTERACTIVE CTA (Massive Center Explosion)
+      // ==========================================
+      gsap.to(targetObj.position, {
+        x: 0, y: -100, // Center back up
+        scrollTrigger: { trigger: "#interactive-cta", start: "top bottom", end: "top center", scrub: 1 }
+      });
+      gsap.to(targetObj.scale, {
+        x: 3.5, y: 3.5, z: 3.5, // Gigantic wow factor
+        scrollTrigger: { trigger: "#interactive-cta", start: "top bottom", end: "center center", scrub: 1 }
+      });
+      gsap.to(targetObj.rotation, {
+        y: Math.PI * 5, 
+        x: Math.PI * 2,
+        scrollTrigger: { trigger: "#interactive-cta", start: "top bottom", end: "bottom bottom", scrub: 1 }
+      });
+
+      // ==========================================
+      // STATE 6: FOOTER (Bottom left corner shrink)
+      // ==========================================
+      gsap.to(targetObj.scale, {
+        x: 0.8, y: 0.8, z: 0.8,
+        scrollTrigger: {
+          trigger: "#main-footer",
+          start: "top bottom",
+          end: "bottom bottom",
+          scrub: 1
+        }
+      });
+
+      gsap.to(targetObj.rotation, {
+        y: Math.PI * 6, // Final spin
+        scrollTrigger: {
+          trigger: "#main-footer",
+          start: "top bottom",
+          end: "bottom bottom",
+          scrub: 1
+        }
+      });
+
+      gsap.to(targetObj.position, {
+        x: -450,  
+        y: -350,  
+        scrollTrigger: {
+          trigger: "#main-footer",
+          start: "top bottom",
+          end: "bottom bottom",
+          scrub: 1
+        }
+      });
+
+      // Maintain subtle mouse parallax float for premium feel
+      window.addEventListener('mousemove', (e) => {
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        const xPos = (e.clientX - centerX) / centerX;
+        const yPos = (e.clientY - centerY) / centerY;
+
+        gsap.to(camera.position, {
+          x: xPos * 50,     
+          y: -yPos * 50,
+          duration: 3,       
+          ease: "power2.out",
+          overwrite: "auto"
+        });
+      });
+    }).catch(err => {
+      console.error("Spline Model failed to load (check your URL):", err);
+      // Fallback: remove the black screen so the site remains usable
+      gsap.to('.gsap-cinema-fade', { opacity: 0, duration: 1 });
+    });
+  });
+</script>

@@ -1,0 +1,89 @@
+---
+---
+<section class="relative w-full h-screen flex flex-col items-center justify-center text-center px-4 pt-20">
+	<!-- Cinematic Light Leak (subtle glow behind text) -->
+	<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-blue-600/10 blur-[150px] pointer-events-none rounded-[100%] gsap-hero-glow opacity-0"></div>
+
+	<!-- Glassmorphism Badge -->
+	<div class="gsap-hero-element px-8 py-2.5 rounded-full mb-10 inline-flex items-center gap-3 border border-white/10 bg-white/[0.02] backdrop-blur-xl shadow-[0_0_30px_rgba(59,130,246,0.1)]">
+		<span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_10px_rgba(96,165,250,0.8)]"></span>
+		<span class="text-xs tracking-[0.3em] text-white/80 uppercase font-sans font-light">Entering the Void</span>
+	</div>
+
+	<!-- Massive Typography with Tracking-in effect -->
+	<h1 class="gsap-hero-title text-6xl md:text-8xl lg:text-[13rem] font-sans font-extrabold tracking-tight leading-[0.85] mix-blend-screen text-transparent bg-clip-text bg-gradient-to-b from-white via-white/80 to-white/0 select-none pb-4 relative z-10">
+		ETHEREAL
+	</h1>
+	
+	<!-- Subheadline -->
+	<p class="gsap-hero-element mt-10 text-lg md:text-3xl text-white/40 max-w-3xl font-light leading-relaxed tracking-wider">
+		We engineer weightless digital experiences. No boundaries, just pure infinite immersion.
+	</p>
+	
+	<!-- Floating scroll indicator -->
+	<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-6 gsap-hero-element">
+		<span class="text-[9px] uppercase tracking-[0.5em] text-white/30 font-light">Scroll to dive</span>
+		<div class="w-[1px] h-24 bg-gradient-to-b from-white/30 via-white/5 to-transparent relative overflow-hidden">
+		    <div class="absolute top-0 left-0 w-full h-1/2 bg-white blur-[2px] gsap-scroll-line"></div>
+		</div>
+	</div>
+</section>
+
+<script>
+	import gsap from 'gsap';
+
+	document.addEventListener('astro:page-load', () => {
+		// Cinematic glow
+		gsap.to('.gsap-hero-glow', {
+			opacity: 1,
+			duration: 4,
+			ease: 'power2.inOut',
+			delay: 1.5
+		});
+
+		// Premium Blur & Tracking Reveal for the main title
+		gsap.fromTo('.gsap-hero-title', 
+			{ 
+				y: 80, 
+				opacity: 0, 
+				filter: 'blur(30px)',
+				scale: 1.1,
+				letterSpacing: '0.1em'
+			},
+			{
+				y: 0,
+				opacity: 1,
+				filter: 'blur(0px)',
+				scale: 1,
+				letterSpacing: '-0.02em',
+				duration: 3.5,
+				ease: 'expo.out',
+				delay: 0.3
+			}
+		);
+
+		// Elegant stagger for the rest
+		gsap.fromTo('.gsap-hero-element', 
+			{ 
+				y: 40, 
+				opacity: 0,
+				filter: 'blur(15px)'
+			},
+			{
+				y: 0,
+				opacity: 1,
+				filter: 'blur(0px)',
+				duration: 2.5,
+				stagger: 0.3,
+				ease: 'power3.out',
+				delay: 1.2
+			}
+		);
+
+		// Infinite scroll line animation
+		gsap.fromTo('.gsap-scroll-line',
+		  { y: '-100%' },
+		  { y: '200%', duration: 2, repeat: -1, ease: 'power1.inOut' }
+		);
+	});
+</script>

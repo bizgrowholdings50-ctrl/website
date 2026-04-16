@@ -1,0 +1,116 @@
+---
+// Footer.astro
+---
+
+<footer class="relative z-10 w-full pt-12 pb-6 px-4 md:px-12 lg:px-24 mt-auto" id="main-footer">
+  <!-- Glowing Cinematic Frosted Glass Panel -->
+  <div class="footer-panel border border-white/10 rounded-3xl p-8 md:p-16 flex flex-col md:flex-row justify-between gap-16 relative overflow-hidden bg-black/40 backdrop-blur-3xl shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+    
+    <!-- Glowing Deep Tech Grain Overlay -->
+    <div class="absolute inset-0 z-0 opacity-30 mix-blend-overlay pointer-events-none" 
+         style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');">
+    </div>
+    
+    <!-- Cinematic Glowing Radial Backdrop -->
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(96,165,250,0.15)_0%,transparent_60%)] pointer-events-none"></div>
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.05)_0%,transparent_50%)] pointer-events-none"></div>
+
+    <!-- Decorative Glowing Accent -->
+    <div class="absolute -top-32 -left-32 w-64 h-64 bg-blue-500/20 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <!-- Brand / Intro -->
+    <div class="relative z-10 flex flex-col justify-between space-y-8 md:max-w-xs">
+      <div>
+        <a href="/" class="text-3xl font-extralight tracking-tighter text-white inline-block hover:opacity-80 transition-opacity drop-shadow-md">
+          ETHEREAL<span class="text-blue-400 drop-shadow-[0_0_10px_rgba(96,165,250,0.8)]">.</span>
+        </a>
+        <p class="text-white/50 font-light text-sm mt-4 leading-relaxed">
+          Crafting weightless digital experiences. We engineer aesthetic, high-performance visions into reality.
+        </p>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="relative z-10 grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-16">
+      
+      <!-- Menu -->
+      <div class="space-y-6">
+        <h4 class="text-white/90 font-medium text-xs tracking-[0.2em] uppercase">Menu</h4>
+        <ul class="space-y-3 flex flex-col">
+          <li><a href="/" class="text-white/50 hover:text-white transition-colors text-sm font-light">Home</a></li>
+          <li><a href="/about" class="text-white/50 hover:text-white transition-colors text-sm font-light">About</a></li>
+          <li><a href="/services" class="text-white/50 hover:text-white transition-colors text-sm font-light">Services</a></li>
+          <li><a href="/work" class="text-white/50 hover:text-white transition-colors text-sm font-light">Work</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="space-y-6">
+        <h4 class="text-white/90 font-medium text-xs tracking-[0.2em] uppercase">Contact</h4>
+        <ul class="space-y-3 flex flex-col">
+          <li><a href="mailto:hello@ethereal.agency" class="text-white/50 hover:text-white transition-colors text-sm font-light block truncate">hello@ethereal.agency</a></li>
+          <li><span class="text-white/50 text-sm font-light">+1 (555) 000-0000</span></li>
+        </ul>
+      </div>
+
+      <!-- Socials -->
+      <div class="space-y-6 col-span-2 md:col-span-1">
+        <h4 class="text-white/90 font-medium text-xs tracking-[0.2em] uppercase">Connect</h4>
+        <ul class="space-y-3 flex flex-col">
+          <li><a href="#" class="text-white/50 hover:text-white transition-colors text-sm font-light">LinkedIn</a></li>
+          <li><a href="#" class="text-white/50 hover:text-white transition-colors text-sm font-light">Behance</a></li>
+          <li><a href="#" class="text-white/50 hover:text-white transition-colors text-sm font-light">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright & Secondary -->
+  <div class="footer-bottom mt-8 flex flex-col md:flex-row justify-between items-center px-4 gap-4">
+    <p class="text-white/30 font-light tracking-widest text-[10px] uppercase">© 2026 Ethereal Agency</p>
+    <div class="flex gap-6">
+      <a href="#" class="text-white/30 hover:text-white/80 transition-colors font-light tracking-wider text-[10px] uppercase">Privacy Policy</a>
+      <a href="#" class="text-white/30 hover:text-white/80 transition-colors font-light tracking-wider text-[10px] uppercase">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  document.addEventListener('astro:page-load', () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Fade-in reveal animation for the footer
+    const footerPanel = document.querySelector('#main-footer .footer-panel');
+    const footerBottom = document.querySelectorAll('#main-footer .footer-bottom');
+
+    if (footerPanel) {
+      gsap.from(footerPanel, {
+        scrollTrigger: {
+          trigger: '#main-footer',
+          start: 'top 95%',
+        },
+        y: 40,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      });
+    }
+
+    if (footerBottom) {
+      gsap.from(footerBottom, {
+        scrollTrigger: {
+          trigger: '#main-footer',
+          start: 'top 90%',
+        },
+        y: 20,
+        opacity: 0,
+        duration: 1,
+        ease: 'power2.out',
+        delay: 0.2
+      });
+    }
+  });
+</script>

@@ -1,0 +1,132 @@
+---
+---
+<div class="fixed inset-0 z-0 overflow-hidden bg-void-900 pointer-events-none" id="antigravity-scene" transition:persist>
+	<!-- Deep void gradient -->
+	<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-void-800 via-void-900 to-black opacity-80 mix-blend-multiply"></div>
+	
+	<!-- Containers for generated elements -->
+	<div id="spheres-container" class="absolute inset-0"></div>
+	<div id="prisms-container" class="absolute inset-0"></div>
+	
+	<!-- Light trail overlay -->
+	<svg class="absolute inset-0 w-full h-full opacity-30" preserveAspectRatio="none" viewBox="0 0 2000 1000">
+		<path id="light-trail" d="M0,500 C400,200 800,800 1200,500 C1600,200 2000,800 2500,500" fill="none" stroke="url(#neon-gradient)" stroke-width="3" stroke-dasharray="100 50" />
+		<defs>
+			<linearGradient id="neon-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+				<stop offset="0%" stop-color="#00FFFF" stop-opacity="0" />
+				<stop offset="50%" stop-color="#8A2BE2" />
+				<stop offset="100%" stop-color="#FFD700" stop-opacity="0" />
+			</linearGradient>
+			
+			<filter id="glow">
+				<feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+				<feMerge>
+					<feMergeNode in="coloredBlur"/>
+					<feMergeNode in="SourceGraphic"/>
+				</feMerge>
+			</filter>
+		</defs>
+	</svg>
+	
+	<!-- Fog/Atmosphere -->
+	<div class="absolute inset-0 bg-void-900/20 backdrop-blur-[2px]"></div>
+</div>
+
+<script>
+	import gsap from 'gsap';
+
+	gsap.ticker.lagSmoothing(0);
+
+	const initScene = () => {
+		const spheresContainer = document.getElementById('spheres-container');
+		const prismsContainer = document.getElementById('prisms-container');
+		
+		if (!spheresContainer || !prismsContainer || spheresContainer.children.length > 0) return;
+
+		// Generate Golden & Neon Spheres
+		for (let i = 0; i < 12; i++) {
+			const sphere = document.createElement('div');
+			sphere.className = 'absolute rounded-full blur-[2px] backdrop-blur-xl opacity-70 mix-blend-screen';
+			const size = Math.random() * 80 + 30;
+			sphere.style.width = `${size}px`;
+			sphere.style.height = `${size}px`;
+			sphere.style.left = `${Math.random() * 100}%`;
+			sphere.style.top = `${Math.random() * 100}%`;
+			
+			// Some spheres are gold, some cyan
+			const isGold = Math.random() > 0.4;
+			if (isGold) {
+				sphere.style.background = 'radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.8), rgba(255, 165, 0, 0.1))';
+				sphere.style.boxShadow = '0 0 40px rgba(255, 215, 0, 0.2)';
+			} else {
+				sphere.style.background = 'radial-gradient(circle at 30% 30%, rgba(0, 255, 255, 0.8), rgba(0, 100, 255, 0.1))';
+				sphere.style.boxShadow = '0 0 40px rgba(0, 255, 255, 0.2)';
+			}
+			
+			spheresContainer.appendChild(sphere);
+
+			// Floating animation (weightless)
+			gsap.fromTo(sphere, 
+				{ y: 0, x: 0, rotation: 0 },
+				{
+					y: `+=${Math.random() * 100 - 50}`,
+					x: `+=${Math.random() * 80 - 40}`,
+					rotation: Math.random() * 360,
+					duration: Math.random() * 4 + 3, // Between 3s and 7s
+					repeat: -1,
+					yoyo: true,
+					ease: 'sine.inOut',
+					delay: Math.random() * -5
+				}
+			);
+		}
+
+		// Generate Translucent Glass Prisms
+		for (let i = 0; i < 8; i++) {
+			const prism = document.createElement('div');
+			prism.className = 'absolute backdrop-blur-2xl border border-white/20 bg-white/5 opacity-50 shadow-2xl mix-blend-screen overflow-hidden';
+			const width = Math.random() * 150 + 80;
+			const height = Math.random() * 200 + 100;
+			prism.style.width = `${width}px`;
+			prism.style.height = `${height}px`;
+			prism.style.left = `${Math.random() * 100}%`;
+			prism.style.top = `${Math.random() * 100}%`;
+			
+			// Refraction lines inside the prism
+			const refraction = document.createElement('div');
+			refraction.className = 'absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-white/10 transform rotate-45 scale-150 mix-blend-overlay';
+			prism.appendChild(refraction);
+
+			// Random polygon shapes (prisms)
+			const clipPath = `polygon(${Math.random()*20}% ${Math.random()*20}%, ${80 + Math.random()*20}% ${Math.random()*10}%, ${90 + Math.random()*10}% ${80 + Math.random()*20}%, ${Math.random()*10}% ${90 + Math.random()*10}%)`;
+			prism.style.clipPath = clipPath;
+			
+			prismsContainer.appendChild(prism);
+
+			// Heavy, slow floating rotation
+			gsap.fromTo(prism, 
+				{ y: 0, rotation: 0 },
+				{
+					y: `+=${Math.random() * 80 - 40}`,
+					rotation: Math.random() * 90 - 45,
+					duration: Math.random() * 4 + 3, // Between 3s and 7s
+					repeat: -1,
+					yoyo: true,
+					ease: 'sine.inOut',
+					delay: Math.random() * -5
+				}
+			);
+		}
+
+		// Slowly animate light trail dash offset
+		gsap.to('#light-trail', {
+			strokeDashoffset: 1000,
+			duration: 40,
+			repeat: -1,
+			ease: 'none'
+		});
+	};
+
+	// Run on initial load
+	initScene();
+</script>
